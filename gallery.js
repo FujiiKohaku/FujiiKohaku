@@ -115,6 +115,29 @@ function ObserveGallery(entries) {
     ScheduleGallery();
 }
 
+function PopulateGallery() {
+    const projects = [];
+    for (const card of document.querySelectorAll(".project-card[data-details-id]")) {
+        const details = document.getElementById(card.dataset.detailsId);
+        const shots = details?.content.querySelectorAll(".project-screenshot img");
+        if (shots?.length) {
+            projects.push({ title: card.querySelector("h3").textContent, shots });
+        }
+    }
+
+    for (const slide of gallerySlides) {
+        if (!projects.length) break;
+        const index = Math.floor(Math.random() * projects.length);
+        const [project] = projects.splice(index, 1);
+        const shot = project.shots[Math.floor(Math.random() * project.shots.length)];
+        const image = slide.querySelector("img");
+        image.alt = shot.alt;
+        image.src = shot.src;
+        slide.querySelector(".gallery-caption").textContent = project.title;
+    }
+}
+
+PopulateGallery();
 let firstGalleryClone = gallerySlides[0].cloneNode(true);
 let lastGalleryClone = gallerySlides[gallerySlides.length - 1].cloneNode(true);
 firstGalleryClone.setAttribute("aria-hidden", "true");
